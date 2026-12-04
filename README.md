@@ -55,7 +55,9 @@ matched-vignette benchmarks, publication bias, and decision-support systems.
 
 ## Reviewer reproduction path
 
-No API key or inference call is required to audit the archived replication.
+Use Python 3.10 or newer for this audit and confirm your interpreter with
+`python3 --version`. No API key or inference call is required.
+
 The following pins the exact public package reviewed in PR #2, verifies the
 repository archive, then runs the replication's seven tests and deterministic
 raw-record verifier from the directory its imports expect:
