@@ -21,7 +21,7 @@ preferred-citation:
   type: article
   title: "The Asymmetric Burden of Proof: LLMs Show a Null-Result Asymmetry in a Matched-Vignette Benchmark"
   authors:
-    - family-names: "Bosch Rodriguez"
+    - family-names: "Bosch"
       given-names: "Rolando"
       orcid: "https://orcid.org/0009-0005-4896-1112"
       affiliation: "Hermes Labs"
