@@ -16,13 +16,22 @@ This paper reports a matched-vignette benchmark in which three language models e
 - Publication date: 2026-03-04
 - License: CC BY 4.0
 - Canonical HTML edition: https://hermes-labs.ai/research/the-asymmetric-burden-of-proof
-- Hosted PDF: https://hermes-labs.ai/papers/asymmetric-burden-of-proof.pdf
+- Archived Zenodo PDF: https://raw.githubusercontent.com/hermes-labs-ai/the-asymmetric-burden-of-proof/1ca1a3dbd7c78b3780b5f92af7690581f10e3551/asymmetric-burden-of-proof-null-result-asymmetry.pdf
+- Reading PDF: https://hermes-labs.ai/papers/asymmetric-burden-of-proof.pdf
 - Publication index entry: https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/asymmetric-burden-of-proof
 - Repository: https://github.com/hermes-labs-ai/the-asymmetric-burden-of-proof
 
+## Teaching exercise
+
+The notebook uses published summaries of the September 2026 Gemini follow-up. Three of 80 responses failed validation, leaving 38 complete pairs. Both four-stimulus intervals include zero. Omitting Mineral Compound 44-B changes the Pro Preview mean from −9.7 to +4.7 percentage points in an exploratory comparison.
+
+- Notebook: https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/asymmetric.ipynb
+- Colab (Runtime → Run all): https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/asymmetric.ipynb
+- Replay the archived responses: https://github.com/hermes-labs-ai/the-asymmetric-burden-of-proof/tree/24acb0b158a360f05d3a56b199c2c5b1316e40a1/replications/2026-09-02-gemini-current-model
+
 ## Evidence boundary
 
-The published PDF is authoritative. One bounded Gemini replication package is archived under replications/; it does not show that the original result was false, that the effect disappeared, or that model progress caused any difference. Other supporting materials remain outside this repository and are not represented as a complete raw dataset for every published condition.
+The archived Zenodo PDF is authoritative. The Gemini follow-up was inconclusive for both sampled models. Different providers and inference settings prevent attribution to model progress. Only the follow-up has raw responses here. Its verifier recomputes the analysis offline using Python 3.10 or newer.
 
 Not peer reviewed. Deposited on Zenodo, which assigns a DOI without refereeing.
 
@@ -33,6 +42,6 @@ line, or the unrelated `hermes-agent` project.
 
 ## Citation
 
-See CITATION.cff and CITATION.bib in this repository, or:
+Cite the archived version using CITATION.bib or the preferred citation in CITATION.cff.
 
-Bosch, R. (2026). The Asymmetric Burden of Proof: LLMs Show a Null-Result Asymmetry in a Matched-Vignette Benchmark. Zenodo. https://doi.org/10.5281/zenodo.18867693
+Bosch, R. (2026). The Asymmetric Burden of Proof: LLMs Show a Null-Result Asymmetry in a Matched-Vignette Benchmark. Zenodo. https://doi.org/10.5281/zenodo.18867694

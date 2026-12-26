@@ -29,7 +29,7 @@
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.18867693",
-      "relation": "isIdenticalTo",
+      "relation": "isVersionOf",
       "scheme": "doi"
     },
     {

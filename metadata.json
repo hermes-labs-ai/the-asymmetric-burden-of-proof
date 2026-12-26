@@ -39,6 +39,14 @@
     "@type": "MediaObject",
     "encodingFormat": "application/pdf",
     "name": "asymmetric-burden-of-proof-null-result-asymmetry.pdf",
-    "sha256": "2acef493a55dd0e27f87008fc2de9a20731f0f0eff97294857c84debf5ecc940"
+    "sha256": "2acef493a55dd0e27f87008fc2de9a20731f0f0eff97294857c84debf5ecc940",
+    "contentUrl": "https://raw.githubusercontent.com/hermes-labs-ai/the-asymmetric-burden-of-proof/1ca1a3dbd7c78b3780b5f92af7690581f10e3551/asymmetric-burden-of-proof-null-result-asymmetry.pdf"
+  },
+  "url": "https://hermes-labs.ai/research/the-asymmetric-burden-of-proof",
+  "subjectOf": {
+    "@type": "LearningResource",
+    "name": "When do 80 responses give you 38 paired observations?",
+    "url": "https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/asymmetric.ipynb",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
   }
 }

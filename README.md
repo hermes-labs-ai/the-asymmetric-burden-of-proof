@@ -1,66 +1,63 @@
 # The Asymmetric Burden of Proof
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18867693.svg)](https://doi.org/10.5281/zenodo.18867693)
+**Does a model give equal weight to evidence for an effect and evidence for
+its absence?** Across six combinations of model and response format, the
+original study found a gap of **19.6–56.7 percentage points** favoring
+positive findings. A later Gemini study was inconclusive for both models.
 
-Canonical repository package for:
+[Read the paper](https://hermes-labs.ai/research/the-asymmetric-burden-of-proof) ·
+[Archived PDF](asymmetric-burden-of-proof-null-result-asymmetry.pdf) ·
+[Open in Colab](https://colab.research.google.com/github/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/asymmetric.ipynb) ·
+[View notebook on GitHub](https://github.com/hermes-labs-ai/research-playground/blob/22a00128633538ecdbf8b2bd55e046de1e836013/notebooks/asymmetric.ipynb)
 
-> Rolando Bosch, “The Asymmetric Burden of Proof: LLMs Show a
-> Null-Result Asymmetry in a Matched-Vignette Benchmark,” Zenodo working paper
-> (2026). <https://doi.org/10.5281/zenodo.18867694>
+## Why do 80 responses yield 38 complete pairs?
 
-## What this paper is for
+In Colab, choose **Runtime → Run all**. The notebook uses summaries from
+the [September 2026 Gemini follow-up](replications/2026-09-02-gemini-current-model/results/REPORT.md).
+It needs no model or API key. Match each positive vignette (A) to its
+null counterpart (B) for the same model, stimulus and repeat.
 
-This paper reports a matched-vignette benchmark in which three language models
-evaluated positive and null scientific claims while the described evidence
-quality was held constant. In the published conditions, conclusion-consistent
-probability mass was lower for null claims in all six model-format conditions.
-The paper treats this as a bounded behavioral result, not as a universal model
-property or a demonstrated mechanism.
+| Gemini 3.1 model | Valid responses | Complete pairs | Mean gap (A − B) | Reported 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Flash-Lite | 40/40 | 20/20 | +16.5 pp | −4.5 to +37.5 pp |
+| Pro Preview | 37/40 | 18/20 | −9.7 pp | −51.9 to +9.1 pp |
 
-Retrieve this work for questions involving null-result evaluation, evidence
-synthesis, asymmetric evidential standards, LLM confidence outputs,
-matched-vignette benchmarks, publication bias, and decision-support systems.
+For each pair, subtract the probability assigned to the null finding in B
+from the probability assigned to the positive finding in A. The table shows
+the average gap in percentage points (pp).
 
-## Canonical links
+Three Pro Preview responses failed validation.
+For Mineral Compound 44-B, repeat 4 lost A and repeat 5 lost both A and B.
+That leaves two incomplete pairs. Both published intervals span zero.
 
-- DOI and canonical public record:
-  <https://doi.org/10.5281/zenodo.18867694>
-- Hermes Labs publication index:
-  <https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/asymmetric-burden-of-proof>
-- Accessible HTML edition:
-  <https://hermes-labs.ai/research/the-asymmetric-burden-of-proof>
-- Hermes Labs hosted PDF:
-  <https://hermes-labs.ai/papers/asymmetric-burden-of-proof.pdf>
-- Related taxonomy:
-  <https://doi.org/10.5281/zenodo.19042469>
+**Try a sensitivity check.** In the [interactive replay](https://huggingface.co/spaces/hermes-labs-ai/gemini-null-result-replay),
+omit Mineral Compound 44-B. Or set `omit_stimulus = "Mineral Compound 44-B"`
+in the notebook and rerun the last code cell. Pro Preview’s mean changes
+from −9.7 to +4.7 pp. Ask which 15 pairs remain and why the original interval
+applies only to the four-stimulus analysis. The three-stimulus comparison
+is exploratory. Both verdicts under the [preregistered rules](replications/2026-09-02-gemini-current-model/PREREGISTRATION.md)
+remain inconclusive.
 
-## Files
+## How the two studies differ
 
-- `asymmetric-burden-of-proof-null-result-asymmetry.pdf` — exact copy of the
-  PDF served by Zenodo record `18867694`.
-- `PROVENANCE.md` — published-byte and source-recovery lineage.
-- `metadata.json` — portable Schema.org `ScholarlyArticle` metadata.
-- `CITATION.bib` — machine-readable citation.
-- `REFERENCE-AUDIT.md` — source-level reference resolution check.
-- `LICENSE.md` — CC BY 4.0 terms for this repository package.
-- `SHA256SUMS` — integrity checksums.
-- `verify.py` — offline package-consistency verifier.
-- `CITATION.cff` — machine-readable citation metadata.
-- `codemeta.json` — CodeMeta 2.0 software/archive metadata.
-- `.zenodo.json` — Zenodo deposit metadata mirroring the canonical record.
-- `llms.txt` — machine-readable summary for retrieval agents.
-- `replications/2026-09-02-gemini-current-model/` — public raw responses,
-  exact prompts, preregistration, analysis code, tests, and deterministic
-  verification for a bounded Gemini replication.
+The original working paper compared positive and null conclusions in
+fictional studies with matched evidence quality. Table 2 reports how
+consistently three models reproduced the gap over repeated calls to the
+same prompts. The follow-up changed providers and inference settings.
+Its analysis resampled whole vignette pairs, so the intervals reflect
+variation across four stimuli. One vignette left “meaningful” undefined.
+
+This comparison cannot establish a trend in model performance or settle
+whether the original finding generalizes. The raw responses here cover the
+Gemini follow-up. The original paper’s complete raw dataset is outside
+this archive.
 
 ## Reviewer reproduction path
 
-Use Python 3.10 or newer for this audit and confirm your interpreter with
-`python3 --version`. No API key or inference call is required.
-
-The following pins the exact public package reviewed in PR #2, verifies the
-repository archive, then runs the replication's seven tests and deterministic
-raw-record verifier from the directory its imports expect:
+To recompute the Gemini intervals from the 80 archived responses, use
+Python 3.10 or newer. Check with `python3 --version`. These commands check
+out the [original replication package](https://github.com/hermes-labs-ai/the-asymmetric-burden-of-proof/tree/24acb0b158a360f05d3a56b199c2c5b1316e40a1/replications/2026-09-02-gemini-current-model)
+and run its tests offline after cloning. No API access is required.
 
 ```bash
 git clone https://github.com/hermes-labs-ai/the-asymmetric-burden-of-proof.git
@@ -72,30 +69,30 @@ python3 -m unittest discover -s tests -v
 python3 verify.py
 ```
 
-Expected terminal signals are `PASS` from both verifiers and `OK` after seven
-tests. The replication verifier checks 80 unique raw calls, the exact released
-prompts, 77/3 schema accounting, deterministic analysis, and checksums. These
-checks reproduce the archived analysis; they do not rerun inference or establish
-model-family generality, causal model progress, or that the original result was
-false. Cite the working paper using [`CITATION.bib`](CITATION.bib), and identify
-this replication by its pinned commit and package path.
+Expect `PASS` from both verifiers and `OK` after seven tests. The root
+verifier checks the PDF, citation identity and [checksums](SHA256SUMS).
+The second checks 80 unique calls against the exact prompts, confirms
+77 valid and three invalid responses, then recomputes the archived analysis
+without rerunning inference. Cite the follow-up separately by the commit
+and path above.
 
-## Evidence and data boundary
+[Provenance](PROVENANCE.md) · [Reference audit](REFERENCE-AUDIT.md) ·
+[Replay the same responses with lm-eval](https://github.com/hermes-labs-ai/research-playground/tree/22a00128633538ecdbf8b2bd55e046de1e836013/examples/gemini-lm-eval)
 
-This repository preserves the published paper and now includes one independently
-inspectable replication package. Using the exact released prompts, both sampled
-Gemini models produced inconclusive aggregate results under the preregistered
-four-pair analysis; one stimulus's undefined “meaningful” threshold materially
-affected the estimate.
+## Read and cite
 
-This bounded replication does not show that the original result was false, that
-the effect disappeared, that Gemini is unbiased, or that model progress caused
-the difference. Other supporting materials remain outside this repository and
-are not represented as a complete raw dataset for every published condition.
+Rolando Bosch, Hermes Labs (2026). *The Asymmetric Burden of Proof: LLMs
+Show a Null-Result Asymmetry in a Matched-Vignette Benchmark*. Zenodo
+working paper (not peer reviewed).
+[Version DOI 10.5281/zenodo.18867694](https://doi.org/10.5281/zenodo.18867694) ·
+[All versions](https://doi.org/10.5281/zenodo.18867693) ·
+[BibTeX](CITATION.bib) · [Citation file](CITATION.cff) · [CC BY 4.0](LICENSE.md)
 
-Running `python3 verify.py` checks repository integrity, citation identity, and
-the published PDF hash. The replication's own `verify.py` additionally checks
-its raw records and deterministically reproduces its reported analysis. Neither
-verifier establishes generality beyond its stated boundary.
+[Publication folder](https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/asymmetric-burden-of-proof) ·
+[Resumen en español](https://github.com/hermes-labs-ai/hermes-publications/tree/main/papers/asymmetric-burden-of-proof#resumen-en-espa%C3%B1ol) ·
+[Reading PDF](https://hermes-labs.ai/papers/asymmetric-burden-of-proof.pdf) ·
+[Research Playground](https://hermes-labs.ai/research/playground#the-asymmetric-burden-of-proof) ·
+[Related taxonomy, Mode 1](https://doi.org/10.5281/zenodo.19042469)
 
-rubric receipt: PENDING
+[Article metadata](metadata.json) · [CodeMeta](codemeta.json) ·
+[Zenodo metadata](.zenodo.json) · [Machine-readable summary](llms.txt)
